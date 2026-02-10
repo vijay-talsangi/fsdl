@@ -1,0 +1,200 @@
+
+body {
+    font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f4f6fb;
+    color: #222;
+}
+
+
+.header {
+    background: linear-gradient(90deg, #2d2d2d 0%, #0072ff 60%, #e76f00 100%);
+    color: #fff;
+    padding: 54px 0 36px 0;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    position: relative;
+}
+
+.header .java-logo {
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+    color: #e76f00;
+    animation: floatJava 2.5s infinite ease-in-out;
+}
+
+@keyframes floatJava {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 2.8rem;
+    letter-spacing: 1px;
+    font-family: 'Fira Mono', monospace;
+}
+
+.header .subtitle {
+    margin: 12px 0 0 0;
+    font-size: 1.3rem;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+.header .java-badge {
+    display: inline-block;
+    background: #fff3e0;
+    color: #e76f00;
+    font-weight: 600;
+    border-radius: 18px;
+    padding: 7px 18px;
+    margin-top: 18px;
+    font-size: 1.05rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+    letter-spacing: 0.5px;
+}
+
+
+.section {
+    max-width: 900px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.09);
+    padding: 38px 36px;
+}
+
+
+.section-title {
+    font-size: 1.7rem;
+    color: #e76f00;
+    margin-bottom: 18px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.skills-list li {
+    background: #fff3e0;
+    color: #e76f00;
+    padding: 10px 22px;
+    border-radius: 22px;
+    font-size: 1.13rem;
+    font-weight: 600;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Fira Mono', monospace;
+}
+
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    margin-top: 18px;
+}
+
+.project-card {
+    background: #f7faff;
+    border-radius: 12px;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.08);
+    padding: 24px 20px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    border-left: 5px solid #e76f00;
+}
+
+.project-card:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 4px 18px rgba(231,111,0,0.13);
+}
+
+.project-title {
+    font-size: 1.18rem;
+    color: #e76f00;
+    margin-bottom: 8px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.project-desc {
+    font-size: 1rem;
+    color: #333;
+    margin-bottom: 0;
+}
+
+
+.footer {
+    text-align: center;
+    color: #888;
+    font-size: 1rem;
+    padding: 32px 0 18px 0;
+    margin-top: 40px;
+}
+
+.java-footer {
+    color: #e76f00;
+    font-weight: 600;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+}
+
+
+/* About section enhancements */
+.about-section {
+    background: linear-gradient(90deg, #fff 60%, #fff3e0 100%);
+}
+.about-flex {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+.about-avatar img {
+    border-radius: 50%;
+    background: #fff3e0;
+    border: 3px solid #e76f00;
+    box-shadow: 0 2px 10px rgba(231,111,0,0.08);
+    padding: 6px;
+}
+.java-highlight {
+    color: #e76f00;
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .section {
+        padding: 24px 8px;
+    }
+    .header h1 {
+        font-size: 2rem;
+    }
+    .section-title {
+        font-size: 1.2rem;
+    }
+    .about-flex {
+        flex-direction: column;
+        gap: 18px;
+    }
+    .about-avatar img {
+        width: 70px;
+        height: 70px;
+    }
+}
