@@ -1,0 +1,166 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap");
+
+:root {
+  --bg: linear-gradient(120deg, #f4f8fb 0%, #eef5ff 50%, #f2fff6 100%);
+  --surface: #ffffffd9;
+  --ink: #10243b;
+  --muted: #5a6b7f;
+  --accent: #005cc8;
+  --accent-strong: #00459a;
+  --border: #d9e2f0;
+  --ring: 0 0 0 3px #005cc833;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.page-shell {
+  display: grid;
+  place-items: start center;
+  min-height: 100vh;
+  padding: 3rem 1rem;
+}
+
+.student-home {
+  width: min(760px, 100%);
+  background: var(--surface);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 2rem;
+  box-shadow: 0 20px 50px #0e2b4d1a;
+  animation: slide-up 500ms ease both;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 5vw, 2.7rem);
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.btn-primary,
+.btn-secondary {
+  border: 0;
+  border-radius: 10px;
+  padding: 0.6rem 1rem;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), #0075ff);
+  color: #fff;
+  box-shadow: 0 10px 18px #005cc830;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+input:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+.btn-secondary {
+  background: #edf3fb;
+  color: var(--ink);
+}
+
+.student-form {
+  margin-top: 1.2rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  display: grid;
+  gap: 0.6rem;
+  background: #f9fcff;
+}
+
+label {
+  font-weight: 500;
+}
+
+input {
+  border: 1px solid #cfd9e5;
+  border-radius: 8px;
+  font: inherit;
+  padding: 0.55rem 0.7rem;
+}
+
+.form-actions {
+  margin-top: 0.5rem;
+  display: flex;
+  gap: 0.6rem;
+}
+
+.recent-students {
+  margin-top: 1.5rem;
+}
+
+.recent-students p {
+  color: var(--muted);
+}
+
+.recent-students ul {
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.recent-students li {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+  display: grid;
+  gap: 0.15rem;
+  background: #fff;
+}
+
+.recent-students li span:first-child {
+  font-weight: 700;
+}
+
+.recent-students li span:nth-child(2) {
+  color: var(--muted);
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .student-home {
+    padding: 1.2rem;
+    border-radius: 14px;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+  }
+}
