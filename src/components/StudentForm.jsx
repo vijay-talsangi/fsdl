@@ -6,7 +6,7 @@ const initialValues = {
   course: "",
 };
 
-function StudentForm({ onSave, onCancel }) {
+function StudentForm({ onSave, onCancel, isSubmitting }) {
   const [formValues, setFormValues] = useState(initialValues);
 
   const handleChange = (event) => {
@@ -44,6 +44,7 @@ function StudentForm({ onSave, onCancel }) {
         type="text"
         value={formValues.name}
         onChange={handleChange}
+        disabled={isSubmitting}
         placeholder="Enter student name"
       />
 
@@ -54,6 +55,7 @@ function StudentForm({ onSave, onCancel }) {
         type="email"
         value={formValues.email}
         onChange={handleChange}
+        disabled={isSubmitting}
         placeholder="Enter email"
       />
 
@@ -64,14 +66,20 @@ function StudentForm({ onSave, onCancel }) {
         type="text"
         value={formValues.course}
         onChange={handleChange}
+        disabled={isSubmitting}
         placeholder="Enter department"
       />
 
       <div className="form-actions">
-        <button className="btn-primary" type="submit">
-          Submit
+        <button className="btn-primary" type="submit" disabled={isSubmitting}>
+          {isSubmitting ? "Saving..." : "Submit"}
         </button>
-        <button className="btn-secondary" type="button" onClick={onCancel}>
+        <button
+          className="btn-secondary"
+          type="button"
+          onClick={onCancel}
+          disabled={isSubmitting}
+        >
           Cancel
         </button>
       </div>

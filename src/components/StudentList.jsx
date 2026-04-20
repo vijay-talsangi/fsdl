@@ -8,7 +8,7 @@ function StudentList({ students }) {
       ) : (
         <ul>
           {students.map((student) => (
-            <li key={student.id}>
+            <li key={student._id ?? student.id}>
               <span>{student.name}</span>
               <span>{student.email}</span>
               <span>{student.course}</span>
